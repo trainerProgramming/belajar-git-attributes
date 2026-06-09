@@ -1,0 +1,26 @@
+# =============================================
+# .gitattributes untuk Proyek Python
+# =============================================
+ 
+# Aturan default: semua file teks dikelola otomatis, simpan LF
+*           text=auto eol=lf
+ 
+# File kode Python: gunakan LF dan diff driver python
+*.py        text eol=lf diff=python
+ 
+# File konfigurasi dan dokumentasi
+*.md        text eol=lf
+*.txt       text eol=lf
+*.json      text eol=lf
+*.yml       text eol=lf
+*.cfg       text eol=lf
+ 
+# File binary: jangan disentuh Git sama sekali
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.pdf       binary
+ 
+# File sensitif: jangan tampil di git diff
+*.env       -diff
