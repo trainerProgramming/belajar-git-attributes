@@ -1,26 +1,49 @@
 # =============================================
-# .gitattributes untuk Proyek Python
+# .gitattributes - Proyek Python Lengkap
 # =============================================
  
-# Aturan default: semua file teks dikelola otomatis, simpan LF
-*           text=auto eol=lf
+# --- LINE ENDINGS ---
+*               text=auto eol=lf
  
-# File kode Python: gunakan LF dan diff driver python
-*.py        text eol=lf diff=python
+# Kode sumber Python: LF + diff driver python
+*.py            text eol=lf diff=python
  
-# File konfigurasi dan dokumentasi
-*.md        text eol=lf
-*.txt       text eol=lf
-*.json      text eol=lf
-*.yml       text eol=lf
-*.cfg       text eol=lf
+# Konfigurasi
+*.json          text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+*.toml          text eol=lf
+*.cfg           text eol=lf
+*.ini           text eol=lf
  
-# File binary: jangan disentuh Git sama sekali
-*.png       binary
-*.jpg       binary
-*.jpeg      binary
-*.gif       binary
-*.pdf       binary
+# Dokumentasi
+*.md            text eol=lf
+*.txt           text eol=lf
+*.rst           text eol=lf
  
-# File sensitif: jangan tampil di git diff
-*.env       -diff
+# --- BINARY FILES ---
+*.png           binary
+*.jpg           binary
+*.jpeg          binary
+*.gif           binary
+*.ico           binary
+*.pdf           binary
+*.docx          binary
+*.xlsx          binary
+ 
+# --- DIFF ---
+*.env           -diff
+ 
+# --- MERGE ---
+Pipfile.lock    merge=ours
+poetry.lock     merge=ours
+ 
+# --- EXPORT (tidak masuk ke git archive) ---
+.gitattributes  export-ignore
+.gitignore      export-ignore
+.github/        export-ignore
+tests/          export-ignore
+Makefile        export-ignore
+ 
+# --- LINGUIST ---
+docs/build/     linguist-generated
